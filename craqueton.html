@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conciencia por los perros callejeros en Queretaro</title>
+  <style>
+    :root {
+      --ink: #17202a;
+      --muted: #667085;
+      --paper: #fffaf3;
+      --paper-strong: #fff1dc;
+      --teal: #007c78;
+      --teal-dark: #005a57;
+      --coral: #e75845;
+      --yellow: #f6ba39;
+      --blue: #244b76;
+      --green: #5f8e4d;
+      --white: #ffffff;
+      --line: rgba(23, 32, 42, 0.13);
+      --shadow: 0 24px 70px rgba(23, 32, 42, 0.14);
+      --radius: 8px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(246, 186, 57, 0.16), transparent 34rem),
+        linear-gradient(180deg, #f8fbf9 0%, var(--paper) 38%, #eef6f3 100%);
+      font-family: "Aptos", "Trebuchet MS", Verdana, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.23;
+      background-image:
+        linear-gradient(90deg, rgba(23, 32, 42, 0.05) 1px, transparent 1px),
+        linear-gradient(rgba(23, 32, 42, 0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(180deg, black, transparent 72%);
+      z-index: -2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      z-index: 20;
+      width: min(calc(100% - 28px), var(--max));
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 12px 10px 16px;
+      background: rgba(255, 250, 243, 0.86);
+      border: 1px solid rgba(23, 32, 42, 0.1);
+      border-radius: 999px;
+      box-shadow: 0 14px 40px rgba(23, 32, 42, 0.11);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+
+    .brand svg {
+      flex: 0 0 auto;
+    }
+
+    .brand span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 0.91rem;
+      font-weight: 700;
+      color: rgba(23, 32, 42, 0.72);
+    }
+
+    .nav a {
+      padding: 9px 12px;
+      border-radius: 999px;
+      transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      color: var(--teal-dark);
+      background: rgba(0, 124, 120, 0.1);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: grid;
+      align-items: center;
+      padding: 128px 20px 76px;
+      overflow: hidden;
+    }
+
+    #motionField {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.9;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 28%;
+      background: linear-gradient(180deg, transparent, rgba(255, 250, 243, 0.96));
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .hero-grid,
+    .section-inner {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(320px, 0.76fr);
+      gap: clamp(28px, 5vw, 76px);
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      margin: 0 0 18px;
+      padding: 8px 12px;
+      color: var(--teal-dark);
+      background: rgba(0, 124, 120, 0.1);
+      border: 1px solid rgba(0, 124, 120, 0.18);
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.03;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      font-size: clamp(3.1rem, 8vw, 7.9rem);
+      color: var(--ink);
+    }
+
+    h1 .mark {
+      color: var(--coral);
+      font-style: italic;
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      margin: 22px 0 0;
+      color: rgba(23, 32, 42, 0.78);
+      font-size: clamp(1.08rem, 2vw, 1.28rem);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 900;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .button.primary {
+      color: var(--white);
+      background: var(--teal);
+      box-shadow: 0 14px 32px rgba(0, 124, 120, 0.22);
+    }
+
+    .button.secondary {
+      color: var(--teal-dark);
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(0, 124, 120, 0.18);
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .button.primary:hover,
+    .button.primary:focus-visible {
+      box-shadow: 0 18px 36px rgba(0, 124, 120, 0.28);
+    }
+
+    .hero-panel {
+      position: relative;
+      min-height: 520px;
+      border-radius: 8px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 241, 220, 0.72)),
+        radial-gradient(circle at 72% 12%, rgba(231, 88, 69, 0.22), transparent 16rem);
+      border: 1px solid rgba(23, 32, 42, 0.1);
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+
+    .city-sun {
+      position: absolute;
+      top: 34px;
+      right: 34px;
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: var(--yellow);
+      box-shadow: 0 0 0 24px rgba(246, 186, 57, 0.17);
+      animation: pulseSun 4.5s ease-in-out infinite;
+    }
+
+    .dog-scene {
+      position: absolute;
+      inset: auto 0 0;
+      height: 78%;
+    }
+
+    .dog-card {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 28px;
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 18px;
+      align-items: center;
+      padding: 18px;
+      color: var(--white);
+      background: rgba(23, 32, 42, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      backdrop-filter: blur(12px);
+    }
+
+    .dog-card strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+
+    .dog-card p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .dog-face {
+      width: 96px;
+      height: 96px;
+      filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.18));
+      animation: floaty 5s ease-in-out infinite;
+    }
+
+    .wave-divider {
+      display: block;
+      width: 100%;
+      height: 58px;
+      margin-top: -1px;
+    }
+
+    section {
+      position: relative;
+      padding: clamp(64px, 10vw, 112px) 20px;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 0.86fr) minmax(260px, 0.54fr);
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    h2 {
+      font-size: clamp(2.3rem, 5.2vw, 5rem);
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat-card {
+      min-height: 238px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.76);
+      box-shadow: 0 12px 34px rgba(23, 32, 42, 0.08);
+      transform: translateY(20px);
+      opacity: 0;
+      transition: transform 700ms ease, opacity 700ms ease;
+    }
+
+    .stat-card.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .stat-card:nth-child(2) {
+      transition-delay: 90ms;
+    }
+
+    .stat-card:nth-child(3) {
+      transition-delay: 180ms;
+    }
+
+    .stat-card:nth-child(4) {
+      transition-delay: 270ms;
+    }
+
+    .stat-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 18px;
+      color: var(--white);
+      border-radius: 8px;
+      background: var(--teal);
+    }
+
+    .stat-card:nth-child(2) .stat-icon {
+      background: var(--coral);
+    }
+
+    .stat-card:nth-child(3) .stat-icon {
+      background: var(--blue);
+    }
+
+    .stat-card:nth-child(4) .stat-icon {
+      background: var(--green);
+    }
+
+    .stat-number {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-bottom: 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.35rem, 4vw, 3.7rem);
+      line-height: 0.9;
+    }
+
+    .stat-number small {
+      font-family: "Aptos", "Trebuchet MS", Verdana, sans-serif;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--muted);
+    }
+
+    .stat-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+      font-family: "Aptos", "Trebuchet MS", Verdana, sans-serif;
+      line-height: 1.15;
+    }
+
+    .stat-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .detail-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .detail-chip {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(23, 32, 42, 0.1);
+      background: rgba(255, 241, 220, 0.62);
+    }
+
+    .detail-chip i {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      color: var(--white);
+      background: var(--blue);
+      font-style: normal;
+      font-weight: 1000;
+    }
+
+    .detail-chip b {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--ink);
+    }
+
+    .detail-chip span {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .impact-band {
+      background: var(--ink);
+      color: var(--white);
+      overflow: hidden;
+    }
+
+    .impact-band::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(246, 186, 57, 0.23), transparent 22rem),
+        radial-gradient(circle at 82% 72%, rgba(0, 124, 120, 0.32), transparent 26rem);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .impact-band .section-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(320px, 0.7fr);
+      gap: clamp(28px, 5vw, 72px);
+      align-items: center;
+    }
+
+    .narrative p {
+      margin: 0 0 18px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 1.08rem;
+    }
+
+    .narrative strong {
+      color: var(--yellow);
+    }
+
+    .zone-map {
+      position: relative;
+      min-height: 430px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 22px);
+      overflow: hidden;
+    }
+
+    .zone-map svg {
+      position: absolute;
+      inset: 24px;
+      width: calc(100% - 48px);
+      height: calc(100% - 48px);
+      opacity: 0.94;
+    }
+
+    .pin {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      color: var(--ink);
+      background: var(--yellow);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+      animation: bob 3s ease-in-out infinite;
+    }
+
+    .pin::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--coral);
+    }
+
+    .pin:nth-of-type(1) { top: 18%; left: 14%; }
+    .pin:nth-of-type(2) { top: 40%; right: 14%; animation-delay: 0.4s; }
+    .pin:nth-of-type(3) { bottom: 24%; left: 22%; animation-delay: 0.8s; }
+    .pin:nth-of-type(4) { bottom: 14%; right: 22%; animation-delay: 1.2s; }
+
+    .law-section {
+      background:
+        linear-gradient(180deg, var(--paper) 0%, #ffffff 100%),
+        radial-gradient(circle at 78% 10%, rgba(231, 88, 69, 0.18), transparent 22rem);
+    }
+
+    .law-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.66fr) minmax(0, 1fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: start;
+    }
+
+    .oli-portrait {
+      position: sticky;
+      top: 112px;
+      min-height: 520px;
+      padding: 28px;
+      border-radius: 8px;
+      color: var(--white);
+      background:
+        linear-gradient(180deg, rgba(23, 32, 42, 0.12), rgba(23, 32, 42, 0.76)),
+        linear-gradient(135deg, var(--teal-dark), var(--blue));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .oli-portrait::before {
+      content: "";
+      position: absolute;
+      width: 330px;
+      height: 330px;
+      right: -128px;
+      top: -90px;
+      border-radius: 50%;
+      background: rgba(246, 186, 57, 0.2);
+    }
+
+    .oli-portrait svg {
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      width: min(84%, 380px);
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.2));
+    }
+
+    .oli-caption {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 28px;
+    }
+
+    .oli-caption h3 {
+      margin-bottom: 10px;
+      font-size: 2.2rem;
+    }
+
+    .oli-caption p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 18px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 12px 30px rgba(23, 32, 42, 0.07);
+      transform: translateX(18px);
+      opacity: 0;
+      transition: transform 650ms ease, opacity 650ms ease;
+    }
+
+    .timeline-item.visible {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .timeline-date {
+      color: var(--coral);
+      font-weight: 1000;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+    }
+
+    .timeline-item h3 {
+      margin-bottom: 7px;
+      font-family: "Aptos", "Trebuchet MS", Verdana, sans-serif;
+      font-size: 1.12rem;
+      line-height: 1.2;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .proposal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .proposal {
+      padding: 18px;
+      border-radius: 8px;
+      background: var(--paper-strong);
+      border: 1px solid rgba(246, 186, 57, 0.35);
+    }
+
+    .proposal b {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--teal-dark);
+    }
+
+    .proposal span {
+      color: var(--muted);
+    }
+
+    .law-note {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 8px;
+      border-left: 6px solid var(--coral);
+      background: rgba(231, 88, 69, 0.09);
+      color: rgba(23, 32, 42, 0.74);
+    }
+
+    .law-note b {
+      color: var(--coral);
+    }
+
+    .croqueton {
+      padding-top: 0;
+      background: #f2fbf8;
+    }
+
+    .croqueton-panel {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(320px, 0.65fr);
+      gap: clamp(24px, 4vw, 54px);
+      align-items: center;
+      padding: clamp(26px, 5vw, 58px);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(255, 250, 243, 0.82)),
+        radial-gradient(circle at 80% 22%, rgba(231, 88, 69, 0.2), transparent 17rem);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .croqueton-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, rgba(0, 124, 120, 0.13) 0 5px, transparent 6px);
+      background-size: 38px 38px;
+      mask-image: linear-gradient(90deg, transparent, black 45%, transparent);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .croqueton-panel > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .croqueton h2 {
+      color: var(--teal-dark);
+    }
+
+    .croqueton p {
+      color: rgba(23, 32, 42, 0.76);
+      font-size: 1.08rem;
+    }
+
+    .phone-card {
+      padding: 26px;
+      border-radius: 8px;
+      color: var(--white);
+      background: var(--coral);
+      box-shadow: 0 24px 60px rgba(231, 88, 69, 0.24);
+    }
+
+    .phone-card span {
+      display: block;
+      margin-bottom: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      letter-spacing: 0;
+      opacity: 0.86;
+    }
+
+    .phone-card a {
+      display: block;
+      width: fit-content;
+      margin-bottom: 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1;
+    }
+
+    .phone-card p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 0.98rem;
+    }
+
+    .kibble-jar {
+      width: min(100%, 330px);
+      margin: 0 auto;
+      display: block;
+      animation: floaty 5.2s ease-in-out infinite;
+      filter: drop-shadow(0 24px 36px rgba(23, 32, 42, 0.18));
+    }
+
+    .closing {
+      text-align: center;
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .closing h2 {
+      max-width: 890px;
+      margin: 0 auto 18px;
+    }
+
+    .closing p {
+      max-width: 720px;
+      margin: 0 auto 28px;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 1.09rem;
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      color: rgba(255, 255, 255, 0.56);
+      font-size: 0.88rem;
+    }
+
+    @keyframes pulseSun {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @media (max-width: 980px) {
+      .topbar {
+        align-items: flex-start;
+        border-radius: 8px;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .hero-grid,
+      .section-heading,
+      .split,
+      .law-grid,
+      .croqueton-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-panel {
+        min-height: 420px;
+      }
+
+      .data-grid,
+      .proposal-grid,
+      .detail-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .oli-portrait {
+        position: relative;
+        top: auto;
+        min-height: 450px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        top: 10px;
+        width: calc(100% - 20px);
+      }
+
+      .brand span {
+        max-width: 210px;
+      }
+
+      .hero {
+        padding-top: 104px;
+      }
+
+      h1 {
+        font-size: clamp(2.8rem, 17vw, 4.6rem);
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .hero-panel,
+      .zone-map,
+      .oli-portrait {
+        min-height: 380px;
+      }
+
+      .dog-card {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        grid-template-columns: 64px 1fr;
+        padding: 14px;
+      }
+
+      .dog-face {
+        width: 64px;
+        height: 64px;
+      }
+
+      .data-grid,
+      .proposal-grid,
+      .detail-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+
+      .pin {
+        font-size: 0.72rem;
+        padding: 7px 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" aria-label="Navegacion principal">
+    <a class="brand" href="#inicio" aria-label="Ir al inicio">
+      <svg width="28" height="28" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M15 20c3.2 0 5.7-2.9 5.7-6.4S18.2 7.2 15 7.2 9.3 10 9.3 13.6 11.8 20 15 20Zm18 0c3.2 0 5.7-2.9 5.7-6.4S36.2 7.2 33 7.2s-5.7 2.8-5.7 6.4S29.8 20 33 20ZM9.8 34.6c2.8 0 5-2.5 5-5.6s-2.2-5.6-5-5.6-5 2.5-5 5.6 2.2 5.6 5 5.6Zm28.4 0c2.8 0 5-2.5 5-5.6s-2.2-5.6-5-5.6-5 2.5-5 5.6 2.2 5.6 5 5.6Z" fill="#007c78"/>
+        <path d="M24 18.3c5.7 0 12.7 8.2 12.7 15.4 0 4.2-2.9 7.1-7.1 7.1-2.2 0-3.9-.9-5.6-.9s-3.4.9-5.6.9c-4.2 0-7.1-2.9-7.1-7.1 0-7.2 7-15.4 12.7-15.4Z" fill="#e75845"/>
+      </svg>
+      <span>Querétaro por ellos</span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#datos">Datos</a>
+      <a href="#realidad">Realidad</a>
+      <a href="#ley-oli">Ley Oli</a>
+      <a href="#croqueton">Croquetón</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas id="motionField" aria-hidden="true"></canvas>
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Conciencia animal en la ciudad de Querétaro</p>
+          <h1 id="hero-title">No son paisaje. Son <span class="mark">vidas</span> en la calle.</h1>
+          <p class="hero-copy">
+            Un sitio informativo sobre la situacion de los perros callejeros en Queretaro,
+            la historia de la Ley Oli y la campaña Croqueton impulsada por la UTEQ.
+          </p>
+          <div class="actions" aria-label="Acciones principales">
+            <a class="button primary" href="#croqueton">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 21s-7-4.4-9.4-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.4 12C19 16.6 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+              Sumarte al Croquetón
+            </a>
+            <a class="button secondary" href="#datos">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 19V5m5 14V9m5 10V7m5 12v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              Ver los datos
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Dato destacado">
+          <div class="city-sun"></div>
+          <svg class="dog-scene" viewBox="0 0 500 470" fill="none" aria-hidden="true">
+            <path d="M0 318c66-33 120-34 172-9 59 29 108 30 160 3 50-25 104-20 168 19v139H0V318Z" fill="#007c78"/>
+            <path d="M0 358c74-24 139-20 194 12 52 30 103 28 154-3 45-28 94-28 152 9v94H0V358Z" fill="#005a57"/>
+            <path d="M61 267h44v119H61V267Zm68-64h51v183h-51V203Zm76 32h39v151h-39V235Zm64-87h66v238h-66V148Zm88 62h44v176h-44V210Zm62 97h43v79h-43v-79Z" fill="#244b76"/>
+            <path d="M76 286h8v8h-8v-8Zm0 22h8v8h-8v-8Zm68-83h9v9h-9v-9Zm20 0h9v9h-9v-9Zm122-54h10v10h-10v-10Zm23 0h10v10h-10v-10Zm66 60h8v8h-8v-8Zm0 23h8v8h-8v-8Z" fill="#f6ba39" opacity=".75"/>
+          </svg>
+          <div class="dog-card">
+            <svg class="dog-face" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <path d="M31 43c-15 3-24 17-19 31 4 10 16 12 24 4l-5-35Zm58 0c15 3 24 17 19 31-4 10-16 12-24 4l5-35Z" fill="#7a4b31"/>
+              <path d="M28 55c0-23 14-38 32-38s32 15 32 38v12c0 21-14 36-32 36S28 88 28 67V55Z" fill="#f1b85b"/>
+              <path d="M47 57c0 4-3 7-7 7s-7-3-7-7 3-7 7-7 7 3 7 7Zm40 0c0 4-3 7-7 7s-7-3-7-7 3-7 7-7 7 3 7 7Z" fill="#17202a"/>
+              <path d="M53 76c2 4 5 6 7 6s5-2 7-6" stroke="#17202a" stroke-width="4" stroke-linecap="round"/>
+              <path d="M55 66c0-4 10-4 10 0 0 4-2 7-5 7s-5-3-5-7Z" fill="#17202a"/>
+              <path d="M42 36c9-7 28-7 36 0" stroke="#fff6e7" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+            </svg>
+            <div>
+              <strong>Más de 80 mil</strong>
+              <p>perros callejeros estimados en el estado de Querétaro.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <svg class="wave-divider" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 44c151-44 297-45 438-3 161 48 318 54 472 15 185-47 356-66 530-7v31H0V44Z" fill="#fffaf3"/>
+    </svg>
+
+    <section id="datos" aria-labelledby="datos-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2 id="datos-title">La cifra tiene rostro.</h2>
+          <p>
+            Estos datos resumen la dimension del problema: sobrepoblacion,
+            abandono, reportes de ataques, baja supervivencia y falta de adopciones.
+          </p>
+        </div>
+
+        <div class="data-grid" aria-label="Datos relevantes sobre perros callejeros">
+          <article class="stat-card reveal">
+            <div class="stat-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M4 21V9l8-6 8 6v12H4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M9 21v-7h6v7" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="stat-number"><span data-count="80">0</span><small>mil+</small></div>
+            <h3>Perros en situacion de calle</h3>
+            <p>En el estado de Queretaro se estima una poblacion superior a 80 mil perros callejeros.</p>
+          </article>
+
+          <article class="stat-card reveal">
+            <div class="stat-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M4 17 10 7l4 6 2-3 4 7H4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="stat-number"><span data-count="93.6">0</span><small>mil</small></div>
+            <h3>Zona Metropolitana</h3>
+            <p>Un estudio de 2022 calculaba alrededor de 93,600 perros en situacion de calle en la zona metropolitana.</p>
+          </article>
+
+          <article class="stat-card reveal">
+            <div class="stat-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 21s7-4.4 9.3-9A5.4 5.4 0 0 0 12 6.2 5.4 5.4 0 0 0 2.7 12C5 16.6 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="stat-number"><span data-count="20">0</span><small>%</small></div>
+            <h3>Supervivencia limitada</h3>
+            <p>Solo el 20% de los perros nacidos en situacion de calle en la capital sobreviven seis meses.</p>
+          </article>
+
+          <article class="stat-card reveal">
+            <div class="stat-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M7 11h10M7 15h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8l-5 3V6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="stat-number"><span data-count="40">0</span><small>mes</small></div>
+            <h3>Reportes de ataques</h3>
+            <p>La Secretaria de Bienestar Animal recibe en promedio 40 reportes mensuales de ataques en la capital.</p>
+          </article>
+        </div>
+
+        <div class="detail-strip" aria-label="Mas contexto sobre la problematica">
+          <div class="detail-chip">
+            <i>70%</i>
+            <div>
+              <b>Contexto nacional</b>
+              <span>Datos nacionales del INEGI indican que el 70% de los perros en Mexico viven en la calle.</span>
+            </div>
+          </div>
+          <div class="detail-chip">
+            <i>3</i>
+            <div>
+              <b>Años de vida promedio</b>
+              <span>El promedio de vida de un perro callejero puede ser de hasta 3 años por maltrato, enfermedad o atropellamientos.</span>
+            </div>
+          </div>
+          <div class="detail-chip">
+            <i>13k</i>
+            <div>
+              <b>Esterilizaciones gratuitas</b>
+              <span>En 2025 se realizaron 13,853 esterilizaciones gratuitas, superando en 38% la meta anual de 10,000.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="realidad" class="impact-band" aria-labelledby="realidad-title">
+      <div class="section-inner split">
+        <div class="narrative">
+          <p class="eyebrow">La realidad diaria</p>
+          <h2 id="realidad-title">El abandono tambien ocupa calles.</h2>
+          <p>
+            Los reportes no se quedan en una cifra mensual. Refugios como Huellitas Seguras
+            llegan a manejar hasta <strong>15 reportes diarios de abandono</strong>, principalmente
+            en zonas como Menchaca, Hacienda Santa Rosa y San Jose el Alto.
+          </p>
+          <p>
+            La incidencia de ataques por perros callejeros se ha señalado con mayor presencia en
+            colonias como <strong>Santa Rosa Jauregui, Menchaca y San Pedrito Peñuelas</strong>.
+            Esto no significa culpar a los animales: significa entender que la falta de cuidado,
+            esterilizacion, adopcion y recursos termina afectando a toda la comunidad.
+          </p>
+          <p>
+            En 2024 se sacrificaron cerca de <strong>3,600 perros</strong> en la capital por falta de
+            adopciones: 1,790 por captura y 1,489 por abandono. Por eso cada accion cuenta.
+          </p>
+          <p>
+            Tambien se reporto que en 2025 se rescataron mas de <strong>50 perros</strong> durante
+            los primeros 40 dias, duplicando el año anterior. La proyeccion mas preocupante
+            advertia que la cifra de perros y gatos sin hogar podria llegar a medio millon en cinco años.
+          </p>
+        </div>
+
+        <aside class="zone-map" aria-label="Zonas mencionadas en los reportes">
+          <svg viewBox="0 0 500 430" fill="none" aria-hidden="true">
+            <path d="M85 75c87-45 191-37 268 15 80 54 108 138 60 212-54 84-180 108-275 63-92-44-130-145-94-221 10-22 23-50 41-69Z" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.28)" stroke-width="3"/>
+            <path d="M135 112c76 25 128 74 157 147 18 45 49 73 94 89M73 221c60-18 122-12 185 18 59 28 117 25 174-9M195 65c-4 81-1 146 10 195 12 53 5 98-20 135" stroke="rgba(246,186,57,.46)" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="146" cy="124" r="9" fill="#f6ba39"/>
+            <circle cx="365" cy="196" r="9" fill="#f6ba39"/>
+            <circle cx="176" cy="322" r="9" fill="#f6ba39"/>
+            <circle cx="361" cy="334" r="9" fill="#f6ba39"/>
+          </svg>
+          <div class="pin">Santa Rosa Jauregui</div>
+          <div class="pin">San Pedrito Peñuelas</div>
+          <div class="pin">Menchaca</div>
+          <div class="pin">San Jose el Alto</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="ley-oli" class="law-section" aria-labelledby="ley-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2 id="ley-title">Ley Oli: cuando un caso obliga a mirar.</h2>
+          <p>
+            La Ley Oli es una iniciativa de reforma a la Ley de Bienestar Animal del Estado de Queretaro.
+            Su proposito es cerrar vacios legales, fortalecer investigaciones y castigar con mayor seriedad el maltrato.
+          </p>
+        </div>
+
+        <div class="law-grid">
+          <aside class="oli-portrait" aria-label="Historia de Oli">
+            <svg viewBox="0 0 420 360" fill="none" aria-hidden="true">
+              <path d="M106 230c-34-4-59-28-64-59-4-22 6-39 27-49 36-17 82-1 115 29l-78 79Z" fill="#a76b42"/>
+              <path d="M157 108c44-31 118-27 167 17 41 37 52 93 33 142-18 45-61 74-112 74-67 0-122-54-122-121 0-47 15-85 34-112Z" fill="#c98a52"/>
+              <path d="M276 106c14-44 47-67 78-62 17 3 25 15 21 31-7 28-40 50-86 63l-13-32Z" fill="#8d5638"/>
+              <path d="M152 109c-22-38-55-52-83-42-15 6-20 20-13 34 13 25 50 38 97 39l-1-31Z" fill="#8d5638"/>
+              <path d="M184 207c0 8-6 14-14 14s-14-6-14-14 6-14 14-14 14 6 14 14Zm128 0c0 8-6 14-14 14s-14-6-14-14 6-14 14-14 14 6 14 14Z" fill="#17202a"/>
+              <path d="M221 245c8 11 17 16 28 16s21-5 29-16" stroke="#17202a" stroke-width="10" stroke-linecap="round"/>
+              <path d="M232 226c0-10 34-10 34 0 0 9-7 16-17 16s-17-7-17-16Z" fill="#17202a"/>
+              <path d="M96 278c28 32 78 52 143 52 70 0 122-24 150-62" stroke="#f6ba39" stroke-width="15" stroke-linecap="round" opacity=".86"/>
+            </svg>
+            <div class="oli-caption">
+              <h3>Oli</h3>
+              <p>
+                Su nombre honra a una burrita quemada viva en Cadereyta de Montes,
+                que perdio una pata, su cria y finalmente fallecio pese al rescate.
+              </p>
+            </div>
+          </aside>
+
+          <div>
+            <div class="timeline">
+              <article class="timeline-item reveal">
+                <div class="timeline-date">Origen</div>
+                <div>
+                  <h3>Un caso que genero indignacion nacional</h3>
+                  <p>
+                    La historia de Oli expuso debilidades de la ley actual: agresiones que no
+                    se sancionan de forma suficiente e investigaciones que pueden quedar limitadas.
+                  </p>
+                </div>
+              </article>
+
+              <article class="timeline-item reveal">
+                <div class="timeline-date">Julio 2025</div>
+                <div>
+                  <h3>Presentacion de la iniciativa</h3>
+                  <p>
+                    El gobernador Mauricio Kuri presento la propuesta de reforma a la Ley de
+                    Bienestar Animal del Estado de Queretaro.
+                  </p>
+                </div>
+              </article>
+
+              <article class="timeline-item reveal">
+                <div class="timeline-date">Noviembre 2025</div>
+                <div>
+                  <h3>Llamado a aprobarla con urgencia</h3>
+                  <p>
+                    Tras un segundo caso similar, se exhorto a su aprobacion urgente y se mantuvo
+                    el tema en discusion publica.
+                  </p>
+                </div>
+              </article>
+
+              <article class="timeline-item reveal">
+                <div class="timeline-date">Estado actual</div>
+                <div>
+                  <h3>Iniciativa pendiente segun la informacion disponible</h3>
+                  <p>
+                    Hasta diciembre de 2025 no habia sido aprobada; se habia planteado someterla
+                    a votacion en enero de 2026. En la informacion proporcionada no hay
+                    actualizaciones de aprobacion al 8 de mayo de 2026.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <div class="proposal-grid" aria-label="Propuestas de la Ley Oli">
+              <div class="proposal">
+                <b>Sanciones mas severas</b>
+                <span>Busca elevar penas en casos extremos o letales de maltrato animal.</span>
+              </div>
+              <div class="proposal">
+                <b>Mejores investigaciones</b>
+                <span>Propone mas facultades para autoridades y menos espacios para la impunidad.</span>
+              </div>
+              <div class="proposal">
+                <b>Proteccion ampliada</b>
+                <span>Incluye animales de trabajo, de carga, fauna silvestre y no solo mascotas.</span>
+              </div>
+              <div class="proposal">
+                <b>Educacion y rescate</b>
+                <span>Integra programas de rescate, conciencia ciudadana y politicas publicas.</span>
+              </div>
+            </div>
+
+            <div class="law-note">
+              <b>Debate pendiente:</b> dentro de la informacion proporcionada tambien se señalan
+              criticas a la iniciativa, como la exclusion de la tauromaquia y posibles vacios en
+              las definiciones de maltrato. Mencionarlo ayuda a presentar la Ley Oli con contexto,
+              no solo como consigna.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="croqueton" class="croqueton" aria-labelledby="croqueton-title">
+      <div class="section-inner">
+        <div class="croqueton-panel">
+          <div>
+            <p class="eyebrow">Accion desde la comunidad</p>
+            <h2 id="croqueton-title">Croquetón: ayudar tambien puede empezar con una bolsa.</h2>
+            <p>
+              La campaña Croqueton, impulsada por el Gobierno de Queretaro y la Universidad
+              Tecnologica de Queretaro (UTEQ), busca reunir croquetas para apoyar a perros
+              en situacion de calle.
+            </p>
+            <p>
+              Frente a una realidad marcada por abandono, baja supervivencia y falta de recursos,
+              donar alimento se vuelve una forma concreta de participar. No sustituye la adopcion,
+              la esterilizacion o la denuncia del maltrato, pero si puede aliviar una necesidad inmediata.
+            </p>
+            <div class="phone-card" aria-label="Contacto del Croqueton">
+              <span>Informes y donaciones</span>
+              <a href="tel:+524426372861">442 637 2861</a>
+              <p>Campaña por Gobierno de Queretaro y Universidad Tecnologica de Queretaro.</p>
+            </div>
+          </div>
+
+          <svg class="kibble-jar" viewBox="0 0 360 420" fill="none" aria-label="Ilustracion de una bolsa de croquetas">
+            <path d="M88 87c0-32 26-58 58-58h68c32 0 58 26 58 58v272c0 22-18 40-40 40H128c-22 0-40-18-40-40V87Z" fill="#fffaf3" stroke="#17202a" stroke-width="8"/>
+            <path d="M111 103h138v256c0 10-8 18-18 18H129c-10 0-18-8-18-18V103Z" fill="#007c78"/>
+            <path d="M88 118c46 18 90 19 132 3 20-8 37-9 52-3v81c-41-16-82-15-123 1-24 9-44 12-61 8v-90Z" fill="#f6ba39"/>
+            <path d="M134 242c0-32 21-56 46-56s46 24 46 56-21 56-46 56-46-24-46-56Z" fill="#fffaf3"/>
+            <path d="M160 238c-9 2-15 10-12 18 2 6 10 7 15 2l-3-20Zm40 0c9 2 15 10 12 18-2 6-10 7-15 2l3-20Z" fill="#7a4b31"/>
+            <path d="M157 246c0-15 10-25 23-25s23 10 23 25v8c0 15-10 25-23 25s-23-10-23-25v-8Z" fill="#f1b85b"/>
+            <path d="M172 249a5 5 0 1 1-10 0 5 5 0 0 1 10 0Zm26 0a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z" fill="#17202a"/>
+            <path d="M175 264c3 4 6 6 10 6s7-2 10-6" stroke="#17202a" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="92" cy="56" r="10" fill="#e75845"/>
+            <circle cx="271" cy="60" r="12" fill="#e75845"/>
+            <circle cx="303" cy="139" r="8" fill="#e75845"/>
+            <circle cx="63" cy="177" r="8" fill="#e75845"/>
+            <circle cx="295" cy="277" r="10" fill="#e75845"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="cierre-title">
+      <div class="section-inner">
+        <h2 id="cierre-title">La conciencia no termina al mirar: empieza cuando actuamos.</h2>
+        <p>
+          Informarse, denunciar el maltrato, promover la esterilizacion, adoptar responsablemente
+          y apoyar campañas como Croqueton son pasos concretos para cambiar la vida de muchos animales.
+        </p>
+        <a class="button primary" href="tel:+524426372861">Contactar al Croquetón</a>
+        <div class="footer-note">
+          Informacion construida unicamente con los datos proporcionados para este proyecto.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+
+    const numberObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        animateNumber(entry.target);
+        numberObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll("[data-count]").forEach((element) => numberObserver.observe(element));
+
+    function animateNumber(element) {
+      if (prefersReduced) {
+        element.textContent = element.dataset.count;
+        return;
+      }
+
+      const target = Number(element.dataset.count);
+      const start = performance.now();
+      const duration = 1100;
+
+      function frame(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = target * eased;
+        element.textContent = Number.isInteger(target) ? Math.round(value) : value.toFixed(1);
+        if (progress < 1) requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    const canvas = document.getElementById("motionField");
+    const ctx = canvas.getContext("2d");
+    let dots = [];
+    let width = 0;
+    let height = 0;
+
+    function resizeCanvas() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = canvas.offsetWidth;
+      height = canvas.offsetHeight;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      dots = Array.from({ length: Math.max(42, Math.floor(width / 22)) }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 1.2 + Math.random() * 2.7,
+        vx: -0.18 + Math.random() * 0.36,
+        vy: -0.15 + Math.random() * 0.3,
+        color: Math.random() > 0.55 ? "rgba(0, 124, 120, .42)" : "rgba(231, 88, 69, .34)"
+      }));
+    }
+
+    function drawPaw(x, y, scale, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.ellipse(x, y, 4 * scale, 5 * scale, 0, 0, Math.PI * 2);
+      ctx.ellipse(x - 6 * scale, y - 5 * scale, 2.3 * scale, 2.8 * scale, 0, 0, Math.PI * 2);
+      ctx.ellipse(x - 1.8 * scale, y - 8 * scale, 2.3 * scale, 2.8 * scale, 0, 0, Math.PI * 2);
+      ctx.ellipse(x + 3.6 * scale, y - 7 * scale, 2.3 * scale, 2.8 * scale, 0, 0, Math.PI * 2);
+      ctx.ellipse(x + 7 * scale, y - 3.5 * scale, 2.3 * scale, 2.8 * scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, width, height);
+      const gradient = ctx.createLinearGradient(0, 0, width, height);
+      gradient.addColorStop(0, "rgba(246, 186, 57, .12)");
+      gradient.addColorStop(0.45, "rgba(0, 124, 120, .08)");
+      gradient.addColorStop(1, "rgba(231, 88, 69, .10)");
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, width, height);
+
+      dots.forEach((dot, index) => {
+        dot.x += dot.vx;
+        dot.y += dot.vy;
+        if (dot.x < -20) dot.x = width + 20;
+        if (dot.x > width + 20) dot.x = -20;
+        if (dot.y < -20) dot.y = height + 20;
+        if (dot.y > height + 20) dot.y = -20;
+
+        if (index % 8 === 0) {
+          drawPaw(dot.x, dot.y, dot.r / 2.4, dot.color);
+        } else {
+          ctx.beginPath();
+          ctx.fillStyle = dot.color;
+          ctx.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      if (!prefersReduced) requestAnimationFrame(animateCanvas);
+    }
+
+    resizeCanvas();
+    animateCanvas();
+    window.addEventListener("resize", resizeCanvas);
+  </script>
+</body>
+</html>
